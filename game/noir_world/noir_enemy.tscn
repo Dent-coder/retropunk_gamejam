@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://ckudgltc30kds"]
+
+[ext_resource type="PackedScene" uid="uid://ojd7e3gdbl1f" path="res://core/entities/base_enemy/base_enemy.tscn" id="1_j6gu3"]
+[ext_resource type="Script" uid="uid://bjgcj3nbji1qw" path="res://game/noir_world/noir_enemy.gd" id="2_d3dhs"]
+[ext_resource type="PackedScene" uid="uid://c58jymedr555e" path="res://assets/noir_world/noir_enemy.glb" id="2_y4yoc"]
+[ext_resource type="PackedScene" uid="uid://cmcn7ou4wdthp" path="res://game/noir_world/weapon/knife.tscn" id="4_o0pts"]
+
+[node name="NoirEnemy" node_paths=PackedStringArray("weapon", "animation_player") instance=ExtResource("1_j6gu3")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("2_d3dhs")
+minimal_distance = 1.2
+detection_radius = 40.0
+entity_type = "enemy"
+speed = 3.0
+walking_speed = 3.0
+regen_hp_per_second = 0.0
+weapon = NodePath("noir_enemy/Armature/Skeleton3D/hand_r/weapon_marker/Knife")
+animation_player = NodePath("noir_enemy/AnimationPlayer")
+
+[node name="MeshInstance3D" parent="." index="1"]
+visible = false
+
+[node name="noir_enemy" parent="." index="3" instance=ExtResource("2_y4yoc")]
+transform = Transform3D(-0.99999994, 0, 2.7818125e-08, 0, 1, 0, -2.7818125e-08, 0, -0.99999994, 0, 0, 0)
+
+[node name="Skeleton3D" parent="noir_enemy/Armature" index="0"]
+bones/3/rotation = Quaternion(-6.793854e-08, -9.593625e-08, -0.5843901, 0.81147283)
+bones/4/rotation = Quaternion(0.12891728, -0.020430464, -0.032530013, 0.9909111)
+bones/7/rotation = Quaternion(-6.897969e-08, 1.2901689e-09, 0.56692463, 0.8237697)
+bones/8/rotation = Quaternion(-8.232665e-09, -4.540464e-09, 0.06936376, 0.99759144)
+bones/9/rotation = Quaternion(-5.330027e-10, -1.0069951e-07, 0.03990437, 0.9992035)
+bones/12/rotation = Quaternion(0.25796303, 0.012967196, 0.9563331, -0.13679889)
+bones/13/rotation = Quaternion(-0.07287574, 0.036889177, -0.03395762, 0.99608)
+bones/14/rotation = Quaternion(0.671875, 0.0011914857, 0.0033729519, 0.74065596)
+bones/15/rotation = Quaternion(-0.00404865, -0.05065469, 0.9955301, 0.07960826)
+bones/16/rotation = Quaternion(0.022710593, 0.21286422, 0.047995444, 0.97563803)
+bones/17/rotation = Quaternion(0.6718748, -0.0011913936, -0.003372384, 0.7406561)
+
+[node name="hand_r" parent="noir_enemy/Armature/Skeleton3D" index="0"]
+transform = Transform3D(-0.9999999, 2.0116568e-07, 8.742278e-08, -1.937151e-07, -0.9999998, 2.220446e-14, 8.7422784e-08, -1.7763568e-14, 1, -0.22899987, -0.2256897, 2.565581e-10)
+
+[node name="Knife" parent="noir_enemy/Armature/Skeleton3D/hand_r/weapon_marker" index="0" instance=ExtResource("4_o0pts")]
+transform = Transform3D(-1, 3.9488089e-07, 8.742278e-08, 3.9488089e-07, 1, -7.047763e-15, -8.742278e-08, 2.7473817e-14, -1, 0, 0, 0)
+
+[editable path="noir_enemy"]

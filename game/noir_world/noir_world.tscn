@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://4vyuguad5eo5"]
+
+[ext_resource type="PackedScene" uid="uid://6hs4q7gqlkvo" path="res://test/base_test_scene/base_test_scene.tscn" id="1_1cebs"]
+[ext_resource type="Script" uid="uid://6jtbrk2ygtt5" path="res://game/noir_world/noir_world.gd" id="2_0d5tt"]
+[ext_resource type="PackedScene" uid="uid://33u70akumgtq" path="res://game/noir_world/portals/portal.tscn" id="2_4vjrf"]
+[ext_resource type="Environment" uid="uid://b6c6tm5ydwr85" path="res://game/noir_world/noir_environment.tres" id="2_nf8lw"]
+[ext_resource type="PackedScene" uid="uid://diwdx6ym0l22x" path="res://game/noir_world/noir_player.tscn" id="2_nnex3"]
+[ext_resource type="PackedScene" uid="uid://ckudgltc30kds" path="res://game/noir_world/noir_enemy.tscn" id="3_amdo4"]
+[ext_resource type="PackedScene" uid="uid://b1jb5opdq717e" path="res://game/noir_world/building/building.tscn" id="6_gqako"]
+
+[node name="NoirWorld" instance=ExtResource("1_1cebs")]
+script = ExtResource("2_0d5tt")
+
+[node name="WorldEnvironment" parent="." index="0"]
+environment = ExtResource("2_nf8lw")
+
+[node name="Ground" parent="." index="2"]
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape3D" parent="Ground" index="0"]
+metadata/_edit_lock_ = true
+
+[node name="MeshInstance3D" parent="Ground" index="1"]
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." index="3" instance=ExtResource("2_nnex3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 7.8999996)
+
+[node name="Skeleton3D" parent="Player/man_shirt/Armature" index="0"]
+bones/3/rotation = Quaternion(-6.793856e-08, -9.593626e-08, -0.5843901, 0.81147283)
+bones/4/rotation = Quaternion(-3.4127599e-09, 1.303965e-07, -0.032810755, 0.9994616)
+bones/7/rotation = Quaternion(-6.897969e-08, 1.2901682e-09, 0.56692463, 0.8237697)
+bones/8/rotation = Quaternion(-8.232665e-09, -4.5404636e-09, 0.06936375, 0.99759144)
+bones/9/rotation = Quaternion(-5.3300364e-10, -1.00699516e-07, 0.03990438, 0.9992035)
+bones/12/rotation = Quaternion(-0.001954761, -0.050894305, 0.9979664, 0.038326703)
+bones/13/rotation = Quaternion(0.037427694, -0.0015801823, 0.024822323, 0.99898976)
+bones/14/rotation = Quaternion(0.67187506, 0.0011914799, 0.0033729556, 0.7406559)
+bones/15/rotation = Quaternion(0.0025976659, -0.050750066, 0.99740416, -0.051015537)
+bones/16/rotation = Quaternion(0.037297193, 0.0023945917, -0.03750748, 0.9985972)
+bones/17/rotation = Quaternion(0.6718748, -0.001191388, -0.0033723963, 0.7406561)
+
+[node name="hand_r" parent="Player/man_shirt/Armature/Skeleton3D" index="0"]
+transform = Transform3D(-0.9999999, 2.0116568e-07, 8.742279e-08, -1.937151e-07, -0.9999998, 1.687539e-14, 8.74228e-08, -2.1316282e-14, 1, -0.22899987, -0.2256897, 2.5655766e-10)
+
+[node name="NoirEnemy" parent="." index="4" instance=ExtResource("3_amdo4")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -11)
+
+[node name="Portal" parent="." index="5" instance=ExtResource("2_4vjrf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 23)
+
+[node name="Building" parent="." index="6" instance=ExtResource("6_gqako")]
+
+[editable path="Player"]
+[editable path="Player/man_shirt"]
+[editable path="Portal"]

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://utacn8dlhvif"]
+
+[ext_resource type="Script" uid="uid://dvl5k6mkfiq12" path="res://game/noir_world/building/elements/table.gd" id="1_oi07g"]
+[ext_resource type="PackedScene" uid="uid://bmsk3e16n64me" path="res://assets/noir_world/building/blocks/elements/table.glb" id="2_uwh11"]
+[ext_resource type="PackedScene" uid="uid://dsolwjgdf1gac" path="res://core/interactable/interactable.tscn" id="3_crqn3"]
+
+[node name="Table" type="Node3D"]
+script = ExtResource("1_oi07g")
+
+[node name="table" parent="." instance=ExtResource("2_uwh11")]
+
+[node name="Interactable" parent="table/interact_area" index="0" instance=ExtResource("3_crqn3")]
+
+[node name="Interactable" parent="." instance=ExtResource("3_crqn3")]
+
+[connection signal="interacted" from="table/interact_area/Interactable" to="." method="_on_interactable_interacted"]
+
+[editable path="table"]

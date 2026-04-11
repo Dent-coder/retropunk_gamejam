@@ -1,0 +1,44 @@
+[gd_scene load_steps=11 format=3 uid="uid://b7eohaf31hnma"]
+
+[ext_resource type="PackedScene" uid="uid://6hs4q7gqlkvo" path="res://test/base_test_scene/base_test_scene.tscn" id="1_moc4l"]
+[ext_resource type="PackedScene" uid="uid://dua10d5g8xnl8" path="res://game/cyberpunk_world/cyberpunk_player.tscn" id="2_vmkcu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j7gk0"]
+
+[sub_resource type="Sky" id="Sky_6n7t7"]
+sky_material = SubResource("ProceduralSkyMaterial_j7gk0")
+
+[sub_resource type="Environment" id="Environment_vmkcu"]
+background_mode = 2
+sky = SubResource("Sky_6n7t7")
+adjustment_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_j7gk0"]
+offsets = PackedFloat32Array(0, 0.15333334, 0.25833333, 1)
+colors = PackedColorArray(0.52312034, 0.5231203, 0.5231203, 1, 0.8473985, 0.8473985, 0.8473985, 1, 0.6887842, 0.6887842, 0.6887842, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6n7t7"]
+frequency = 0.0468
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nexbu"]
+noise = SubResource("FastNoiseLite_6n7t7")
+color_ramp = SubResource("Gradient_j7gk0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vmkcu"]
+albedo_color = Color(0.54487264, 0.49696875, 0.67670906, 1)
+albedo_texture = SubResource("NoiseTexture2D_nexbu")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vuuou"]
+material = SubResource("StandardMaterial3D_vmkcu")
+size = Vector2(64, 64)
+
+[node name="CyberpunkWorld" instance=ExtResource("1_moc4l")]
+
+[node name="WorldEnvironment" parent="." index="0"]
+environment = SubResource("Environment_vmkcu")
+
+[node name="MeshInstance3D" parent="Ground" index="1"]
+mesh = SubResource("PlaneMesh_vuuou")
+
+[node name="Player" parent="." index="3" instance=ExtResource("2_vmkcu")]

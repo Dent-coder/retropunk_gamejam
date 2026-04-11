@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://dua10d5g8xnl8"]
+
+[ext_resource type="PackedScene" uid="uid://nfkq1v6rhxve" path="res://core/entities/base_player/base_player.tscn" id="1_hcsfr"]
+
+[node name="CyberpunkPlayer" instance=ExtResource("1_hcsfr")]

@@ -1,0 +1,71 @@
+[gd_scene load_steps=9 format=3 uid="uid://diwdx6ym0l22x"]
+
+[ext_resource type="PackedScene" uid="uid://nfkq1v6rhxve" path="res://core/entities/base_player/base_player.tscn" id="1_2p3ui"]
+[ext_resource type="PackedScene" uid="uid://ckf30y4ie44k1" path="res://assets/noir_world/man_shirt.glb" id="2_r4x0d"]
+[ext_resource type="Script" uid="uid://3mh1g85l2oee" path="res://game/noir_world/noir_player.gd" id="2_rrqrp"]
+[ext_resource type="PackedScene" uid="uid://dkj771scai1lw" path="res://test/base_test_scene/weapon/test_pistol.tscn" id="4_fb22p"]
+[ext_resource type="PackedScene" uid="uid://cbdnrebmqak8t" path="res://core/ui/ui.tscn" id="5_1dpm0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1dpm0"]
+radius = 0.3
+height = 1.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2p3ui"]
+albedo_color = Color(0.4178962, 0.4178962, 0.4178962, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_r4x0d"]
+material = SubResource("StandardMaterial3D_2p3ui")
+
+[node name="NoirPlayer" node_paths=PackedStringArray("weapon", "animation_player") instance=ExtResource("1_2p3ui")]
+collision_mask = 15
+floor_max_angle = 1.0471976
+script = ExtResource("2_rrqrp")
+entity_type = "player"
+running_speed = 8.0
+weapon = NodePath("man_shirt/Armature/Skeleton3D/hand_r/weapon_marker/TestPistol")
+animation_player = NodePath("man_shirt/AnimationPlayer")
+
+[node name="CollisionShape3D" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84331, 0)
+shape = SubResource("CapsuleShape3D_1dpm0")
+
+[node name="MeshInstance3D" parent="." index="1"]
+visible = false
+mesh = SubResource("CapsuleMesh_r4x0d")
+
+[node name="Label3D" parent="InteractRayCast" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.07949662)
+
+[node name="man_shirt" parent="." index="5" instance=ExtResource("2_r4x0d")]
+transform = Transform3D(-1, 0, 8.940697e-08, 0, 1, 0, -8.940697e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="man_shirt/Armature" index="0"]
+bones/3/rotation = Quaternion(-6.793854e-08, -9.593625e-08, -0.5843901, 0.81147283)
+bones/4/rotation = Quaternion(0.12891728, -0.020430464, -0.032530013, 0.9909111)
+bones/7/rotation = Quaternion(0.39070308, 0.41992986, 0.46439746, 0.67479265)
+bones/8/rotation = Quaternion(0.12907517, 0.019408721, 0.06877036, 0.9890569)
+bones/9/rotation = Quaternion(-3.3083966e-10, -1.00396306e-07, 0.03990437, 0.9992035)
+bones/12/rotation = Quaternion(0.0024883999, -0.050870996, 0.9975093, -0.048797652)
+bones/13/rotation = Quaternion(0.03742769, -0.0015801826, 0.024822332, 0.99898976)
+bones/14/rotation = Quaternion(0.671875, 0.0011914733, 0.0033729495, 0.74065596)
+bones/15/rotation = Quaternion(-0.17439365, -0.045637175, 0.98347276, 0.016899144)
+bones/16/rotation = Quaternion(0.037297186, 0.0023946106, -0.03750747, 0.99859726)
+bones/17/rotation = Quaternion(0.6662988, 0.08387323, 0.0956647, 0.73475134)
+
+[node name="hand_r" parent="man_shirt/Armature/Skeleton3D" index="0"]
+transform = Transform3D(-0.99999976, -1.5646219e-07, -4.5136915e-08, -1.3228032e-09, -0.087155506, 0.9961946, -1.3152767e-07, 0.9961945, 0.08715554, -0.22900005, 0.18017597, 0.50276566)
+
+[node name="TestPistol" parent="man_shirt/Armature/Skeleton3D/hand_r/weapon_marker" index="0" instance=ExtResource("4_fb22p")]
+transform = Transform3D(-3.3800941e-07, 8.195644e-08, -1, -1, 1.5372898e-07, 3.3800933e-07, 1.5372903e-07, 1, 8.19564e-08, 0.026291579, 0, 0.1)
+knockback_force = 15.0
+preparing_interval = 0.05
+cooldown_interval = 0.4
+
+[node name="High" parent="StairsRay" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.5)
+target_position = Vector3(0, 0, -0.5)
+
+[node name="Ui" parent="." index="7" node_paths=PackedStringArray("player_body") instance=ExtResource("5_1dpm0")]
+player_body = NodePath("..")
+
+[editable path="man_shirt"]

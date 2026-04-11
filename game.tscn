@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dvvaed3c54v03"]
+
+[ext_resource type="Script" uid="uid://dcsqkxpm1sobw" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://b7eohaf31hnma" path="res://game/cyberpunk_world/cyberpunk_world.tscn" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://4vyuguad5eo5" path="res://game/noir_world/noir_world.tscn" id="3_7jktm"]
+
+[node name="Game" type="Node"]
+script = ExtResource("1_feb5d")
+
+[node name="CyberpunkWorld" parent="." instance=ExtResource("2_fc0e3")]
+
+[node name="Player" parent="CyberpunkWorld" index="3"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="NoirWorld" parent="." instance=ExtResource("3_7jktm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 78)
+
+[editable path="CyberpunkWorld"]

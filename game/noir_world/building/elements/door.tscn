@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://ccbujm6kfsl8u"]
+
+[ext_resource type="PackedScene" uid="uid://dsolwjgdf1gac" path="res://core/interactable/interactable.tscn" id="1_1f1o8"]
+[ext_resource type="Script" uid="uid://ci60h6l173go0" path="res://game/noir_world/building/elements/door.gd" id="1_1x25d"]
+[ext_resource type="PackedScene" uid="uid://swym1ty1nfhn" path="res://assets/noir_world/building/blocks/elements/door.glb" id="1_utbyu"]
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1_1x25d")
+
+[node name="door" parent="." instance=ExtResource("1_utbyu")]
+
+[node name="Interactable" parent="door/door/StaticBody3D" index="0" instance=ExtResource("1_1f1o8")]
+
+[connection signal="interacted" from="door/door/StaticBody3D/Interactable" to="." method="_on_interactable_interacted"]
+
+[editable path="door"]

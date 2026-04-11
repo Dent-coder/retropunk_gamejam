@@ -1,0 +1,13 @@
+[gd_resource type="Environment" load_steps=3 format=3 uid="uid://b6c6tm5ydwr85"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j7gk0"]
+
+[sub_resource type="Sky" id="Sky_6n7t7"]
+sky_material = SubResource("ProceduralSkyMaterial_j7gk0")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_6n7t7")
+tonemap_mode = 2
+adjustment_contrast = 1.69
+adjustment_saturation = 0.01
