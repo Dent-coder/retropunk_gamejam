@@ -4,7 +4,8 @@ class_name Game
 @onready var cyberpunk_world=$CyberpunkWorld
 @onready var noir_world=$NoirWorld
 @onready var current_world:Node3D=$CyberpunkWorld
-@onready var env:WorldEnvironment=$CyberpunkWorld/WorldEnvironment
+@onready var env:WorldEnvironment=$WorldEnvironment
+@onready var light:DirectionalLight3D=$DirectionalLight3D
 func _ready() -> void:
 	switch_world()
 	pass
@@ -14,9 +15,14 @@ func set_env():
 	if current_world==noir_world:
 		env.environment.adjustment_saturation=0.0
 		env.environment.adjustment_contrast=1.2
+		#env.environment.adjustment_brightness=0.5
+		#light.light_energy=0.2
+		
 	else:
 		env.environment.adjustment_saturation=1.0
 		env.environment.adjustment_contrast=1.0
+		#env.environment.adjustment_brightness=1.0
+		#light.light_energy=1.0
 		
 func switch_world():
 	var next_world:Node3D

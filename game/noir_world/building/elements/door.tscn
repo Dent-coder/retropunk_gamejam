@@ -9,7 +9,12 @@ script = ExtResource("1_1x25d")
 
 [node name="door" parent="." instance=ExtResource("1_utbyu")]
 
+[node name="StaticBody3D" parent="door/door" index="1"]
+collision_layer = 9
+collision_mask = 3
+
 [node name="Interactable" parent="door/door/StaticBody3D" index="0" instance=ExtResource("1_1f1o8")]
+interact_text = "E - open"
 
 [connection signal="interacted" from="door/door/StaticBody3D/Interactable" to="." method="_on_interactable_interacted"]
 

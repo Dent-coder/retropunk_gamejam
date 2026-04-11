@@ -16,6 +16,8 @@ var is_cooldown:bool=false
 @export var is_ranged:bool=false
 @export var data:WeaponData
 @export var range:float=1.0
+@export var need_ammo:bool=false
+@export var ammo:float=-1.0
 
 var prep_timer:float=0
 var attack_timer:float=0
@@ -23,6 +25,7 @@ var cooldown_timer:float=0
 var owner_body:BaseEntity
 
 
+	
 func reload_data():
 	damage=data.damage
 	damage_type=data.damage_type
@@ -61,6 +64,10 @@ func _process(delta: float) -> void:
 		attack_timer-=delta
 		if $RayCast3D.is_colliding():
 			#print("DEBUG: is colliding ",Time.get_ticks_msec())
+			if is_ranged:
+				if need_ammo:
+					if ammo>0:
+						ammo-=1
 			if try_to_hit($RayCast3D.get_collider()):
 				is_attacking=false
 				is_cooldown=true
@@ -81,6 +88,9 @@ func can_attack() -> bool:
 		return false
 	if is_cooldown:
 		return false
+	if is_ranged and need_ammo:
+		if ammo<=0:
+			return false
 	return true
 	
 func attack():

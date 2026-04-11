@@ -1,11 +1,3 @@
-res://game/noir_world/building/elements
-res://core/interactable
-res://game/noir_world
-res://game/noir_world/portals
 res://game/noir_world/weapon
-res://core/weapon
-res://core/entities/base_enemy
-res://core/entities/base_player
-res://test/base_test_scene
-res://game/cyberpunk_world
-res://game
+res://test/base_test_scene/weapon
+res://game/noir_world

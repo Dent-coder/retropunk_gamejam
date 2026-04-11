@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqooruvrje7kw"]
+
+[ext_resource type="Script" uid="uid://bv6rv2vr33skh" path="res://game/noir_world/building/elements/light.gd" id="1_bypdv"]
+[ext_resource type="PackedScene" uid="uid://4jrq6pkv0l6c" path="res://assets/noir_world/elements/light.glb" id="2_bypdv"]
+
+[node name="Light" type="Node3D"]
+script = ExtResource("1_bypdv")
+
+[node name="light" parent="." instance=ExtResource("2_bypdv")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 0)
+visible = false
+light_energy = 5.0

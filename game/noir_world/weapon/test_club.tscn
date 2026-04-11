@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cilum12522hqg"]
+
+[ext_resource type="PackedScene" uid="uid://dsxs2cqbrc6me" path="res://test/base_test_scene/weapon/test_club.tscn" id="1_tmu0m"]
+
+[node name="TestClub" instance=ExtResource("1_tmu0m")]
+preparing_interval = 0.6
+attacking_interval = 0.3
+cooldown_interval = 0.05

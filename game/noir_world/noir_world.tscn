@@ -1,30 +1,55 @@
-[gd_scene load_steps=8 format=3 uid="uid://4vyuguad5eo5"]
+[gd_scene load_steps=13 format=3 uid="uid://4vyuguad5eo5"]
 
-[ext_resource type="PackedScene" uid="uid://6hs4q7gqlkvo" path="res://test/base_test_scene/base_test_scene.tscn" id="1_1cebs"]
 [ext_resource type="Script" uid="uid://6jtbrk2ygtt5" path="res://game/noir_world/noir_world.gd" id="2_0d5tt"]
 [ext_resource type="PackedScene" uid="uid://33u70akumgtq" path="res://game/noir_world/portals/portal.tscn" id="2_4vjrf"]
-[ext_resource type="Environment" uid="uid://b6c6tm5ydwr85" path="res://game/noir_world/noir_environment.tres" id="2_nf8lw"]
 [ext_resource type="PackedScene" uid="uid://diwdx6ym0l22x" path="res://game/noir_world/noir_player.tscn" id="2_nnex3"]
 [ext_resource type="PackedScene" uid="uid://ckudgltc30kds" path="res://game/noir_world/noir_enemy.tscn" id="3_amdo4"]
+[ext_resource type="PackedScene" uid="uid://bpguqncvbmkx2" path="res://core/spawner/base_spawner.tscn" id="5_tytfk"]
 [ext_resource type="PackedScene" uid="uid://b1jb5opdq717e" path="res://game/noir_world/building/building.tscn" id="6_gqako"]
 
-[node name="NoirWorld" instance=ExtResource("1_1cebs")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8gnx"]
+size = Vector3(64, 1, 64)
+
+[sub_resource type="Gradient" id="Gradient_j7gk0"]
+offsets = PackedFloat32Array(0, 0.15333334, 0.25833333, 1)
+colors = PackedColorArray(0.52312034, 0.5231203, 0.5231203, 1, 0.8473985, 0.8473985, 0.8473985, 1, 0.6887842, 0.6887842, 0.6887842, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_6n7t7"]
+frequency = 0.0468
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nexbu"]
+noise = SubResource("FastNoiseLite_6n7t7")
+color_ramp = SubResource("Gradient_j7gk0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2k6v7"]
+albedo_color = Color(0.52906674, 0.5290667, 0.5290667, 1)
+albedo_texture = SubResource("NoiseTexture2D_nexbu")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4ojrk"]
+material = SubResource("StandardMaterial3D_2k6v7")
+size = Vector2(64, 64)
+
+[node name="NoirWorld" type="Node3D"]
 script = ExtResource("2_0d5tt")
 
-[node name="WorldEnvironment" parent="." index="0"]
-environment = ExtResource("2_nf8lw")
-
-[node name="Ground" parent="." index="2"]
+[node name="Ground" type="StaticBody3D" parent="."]
 metadata/_edit_lock_ = true
 
-[node name="CollisionShape3D" parent="Ground" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_v8gnx")
 metadata/_edit_lock_ = true
 
-[node name="MeshInstance3D" parent="Ground" index="1"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("PlaneMesh_4ojrk")
 metadata/_edit_lock_ = true
 
-[node name="Player" parent="." index="3" instance=ExtResource("2_nnex3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 7.8999996)
+[node name="Player" parent="." instance=ExtResource("2_nnex3")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 4.5, 0.8, -12.1)
+
+[node name="InteractRayCast" parent="Player" index="4"]
+collision_mask = 15
 
 [node name="Skeleton3D" parent="Player/man_shirt/Armature" index="0"]
 bones/3/rotation = Quaternion(-6.793856e-08, -9.593626e-08, -0.5843901, 0.81147283)
@@ -42,13 +67,21 @@ bones/17/rotation = Quaternion(0.6718748, -0.001191388, -0.0033723963, 0.7406561
 [node name="hand_r" parent="Player/man_shirt/Armature/Skeleton3D" index="0"]
 transform = Transform3D(-0.9999999, 2.0116568e-07, 8.742279e-08, -1.937151e-07, -0.9999998, 1.687539e-14, 8.74228e-08, -2.1316282e-14, 1, -0.22899987, -0.2256897, 2.5655766e-10)
 
-[node name="NoirEnemy" parent="." index="4" instance=ExtResource("3_amdo4")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -11)
+[node name="Low" parent="Player/StairsRay" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.099999964, -0.3000002)
 
-[node name="Portal" parent="." index="5" instance=ExtResource("2_4vjrf")]
+[node name="Portal" parent="." instance=ExtResource("2_4vjrf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 23)
 
-[node name="Building" parent="." index="6" instance=ExtResource("6_gqako")]
+[node name="Building" parent="." instance=ExtResource("6_gqako")]
+
+[node name="Decorations" type="Node3D" parent="."]
+
+[node name="BaseSpawner" parent="." instance=ExtResource("5_tytfk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -9)
+scene = ExtResource("3_amdo4")
+max_count = 3
+randomize_spawn_time = true
 
 [editable path="Player"]
 [editable path="Player/man_shirt"]

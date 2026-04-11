@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfiqcnw4xsicp"]
+
+[ext_resource type="Script" uid="uid://bjk7kivfmorlb" path="res://game/noir_world/building/elements/switch.gd" id="1_4fpn4"]
+[ext_resource type="PackedScene" uid="uid://b7tkqyclvmnxt" path="res://assets/noir_world/elements/switch.glb" id="2_df5de"]
+[ext_resource type="PackedScene" uid="uid://dsolwjgdf1gac" path="res://core/interactable/interactable.tscn" id="3_0u1q6"]
+
+[node name="Switch" type="Node3D"]
+script = ExtResource("1_4fpn4")
+
+[node name="switch" parent="." instance=ExtResource("2_df5de")]
+
+[node name="Cube_008" parent="switch/Cube_007" index="0"]
+transform = Transform3D(-4.8176226e-08, 2.2091147e-08, 0.32, 0.18354446, 0.26212862, 9.536743e-09, -0.26212862, 0.18354446, -5.2134617e-08, 0.03, 1.3000002, -0.02000001)
+
+[node name="switch_area" parent="switch" index="1"]
+collision_layer = 8
+
+[node name="Interactable" parent="switch/switch_area" index="0" instance=ExtResource("3_0u1q6")]
+interact_text = "E - switch"
+
+[connection signal="interacted" from="switch/switch_area/Interactable" to="." method="_on_interactable_interacted"]
+
+[editable path="switch"]

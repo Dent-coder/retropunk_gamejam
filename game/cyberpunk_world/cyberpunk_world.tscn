@@ -1,17 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://b7eohaf31hnma"]
+[gd_scene load_steps=8 format=3 uid="uid://b7eohaf31hnma"]
 
-[ext_resource type="PackedScene" uid="uid://6hs4q7gqlkvo" path="res://test/base_test_scene/base_test_scene.tscn" id="1_moc4l"]
 [ext_resource type="PackedScene" uid="uid://dua10d5g8xnl8" path="res://game/cyberpunk_world/cyberpunk_player.tscn" id="2_vmkcu"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_j7gk0"]
-
-[sub_resource type="Sky" id="Sky_6n7t7"]
-sky_material = SubResource("ProceduralSkyMaterial_j7gk0")
-
-[sub_resource type="Environment" id="Environment_vmkcu"]
-background_mode = 2
-sky = SubResource("Sky_6n7t7")
-adjustment_enabled = true
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8gnx"]
+size = Vector3(64, 1, 64)
 
 [sub_resource type="Gradient" id="Gradient_j7gk0"]
 offsets = PackedFloat32Array(0, 0.15333334, 0.25833333, 1)
@@ -33,12 +25,15 @@ texture_filter = 0
 material = SubResource("StandardMaterial3D_vmkcu")
 size = Vector2(64, 64)
 
-[node name="CyberpunkWorld" instance=ExtResource("1_moc4l")]
+[node name="CyberpunkWorld" type="Node3D"]
 
-[node name="WorldEnvironment" parent="." index="0"]
-environment = SubResource("Environment_vmkcu")
+[node name="Ground" type="StaticBody3D" parent="."]
 
-[node name="MeshInstance3D" parent="Ground" index="1"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_v8gnx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
 mesh = SubResource("PlaneMesh_vuuou")
 
-[node name="Player" parent="." index="3" instance=ExtResource("2_vmkcu")]
+[node name="Player" parent="." instance=ExtResource("2_vmkcu")]

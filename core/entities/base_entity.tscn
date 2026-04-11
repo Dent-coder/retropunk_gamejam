@@ -22,9 +22,9 @@ mesh = SubResource("CapsuleMesh_27fdg")
 [node name="StairsRay" type="Node3D" parent="."]
 
 [node name="Low" type="RayCast3D" parent="StairsRay"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.20000002)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -0.3)
 target_position = Vector3(0, 0, -0.5)
 
 [node name="High" type="RayCast3D" parent="StairsRay"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.20000002)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -0.3)
 target_position = Vector3(0, 0, -1)
